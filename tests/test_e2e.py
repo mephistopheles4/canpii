@@ -44,6 +44,17 @@ def test_detected_with_context(analyzer, rng, lang, template, kind):
     assert (entity, value) in _found(analyzer, text, lang), text
 
 
+def test_context_boosts_lowercase_ramq(analyzer):
+    # Issue #9: context still lifts a lowercase NAM well above the threshold.
+    text = "Carte RAMQ trem 8551 1419."
+    scores = [
+        r.score
+        for r in analyzer.analyze(text, language="fr", entities=["CA_HEALTH_NUMBER"])
+        if text[r.start : r.end] == "trem 8551 1419"
+    ]
+    assert scores and max(scores) >= 0.70
+
+
 def test_tvq_context_boosts_bare_business_number(analyzer, rng):
     # A bare 9-digit root only passes the threshold thanks to context, so
     # this fails if "tvq" is missing from the BN context list ("tps" is
