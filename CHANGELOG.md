@@ -32,7 +32,8 @@ All notable changes to this project are documented here. The format follows
   the uppercase bonus cut to 0.10, so uppercase matches still score 0.50.
   Regex exports carry the new 0.40: in the LiteLLM export, at its 0.4 threshold, RAMQ
   now matches without context in any letter case, impossible dates included, since
-  exports have no date check.
+  exports have no date check. A `--min-score` of up to 0.40 now keeps the RAMQ pattern
+  in regex exports, ContextForge included.
 
 ## [0.1.0] - 2026-11-05
 
