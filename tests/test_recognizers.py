@@ -111,7 +111,6 @@ class TestRamq:
         ],
     )
     def test_lowercase_and_title_case_reach_default_threshold(self, text, value):
-        # Issue #9: without context these must still reach Presidio's 0.4 default.
         assert best(self.rec, text, value) == pytest.approx(0.40)
 
     def test_uppercase_score_unchanged(self):

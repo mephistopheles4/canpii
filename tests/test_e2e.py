@@ -45,7 +45,6 @@ def test_detected_with_context(analyzer, rng, lang, template, kind):
 
 
 def test_context_boosts_lowercase_ramq(analyzer):
-    # Issue #9: context still lifts a lowercase NAM well above the threshold.
     text = "Carte RAMQ trem 8551 1419."
     scores = [
         r.score

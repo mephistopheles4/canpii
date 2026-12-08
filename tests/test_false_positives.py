@@ -15,7 +15,6 @@ GENERIC = [
     ("en", "Invoice 1234567 totals $12,345.67."),
     ("en", "Room 1234 5678 is on floor 12."),
     ("en", "Product SKU ab123456 is in aisle 7."),
-    # Issue #9: RAMQ look-alikes with an impossible birth date stay rejected.
     ("en", "Code ABCD12345678 on the label."),
     ("en", "Code abcd12345678 on the label."),
     ("fr", "Appelez-nous au 514-555-0188, poste 1234567."),
