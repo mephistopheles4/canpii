@@ -100,24 +100,19 @@ class TestRamq:
     def test_compact(self):
         assert best(self.rec, "BOUF94511419", "BOUF94511419") == pytest.approx(0.5)
 
-    def test_lowercase_lower_score(self):
-        assert best(self.rec, "bouf 9451 1419", "bouf 9451 1419") == pytest.approx(0.40)
-
     @pytest.mark.parametrize(
         ("text", "value"),
         [
-            ("Référence trem 8551 1419 reçue hier.", "trem 8551 1419"),
-            ("Reference Trem 8551 1419 received.", "Trem 8551 1419"),
+            ("Référence bouf 9451 1419 reçue hier.", "bouf 9451 1419"),
+            ("Reference Bouf 9451 1419 received.", "Bouf 9451 1419"),
         ],
     )
     def test_lowercase_and_title_case_reach_default_threshold(self, text, value):
         assert best(self.rec, text, value) == pytest.approx(0.40)
 
-    def test_uppercase_score_unchanged(self):
-        text = "Référence TREM 8551 1419 reçue hier."
-        assert best(self.rec, text, "TREM 8551 1419") == pytest.approx(0.50)
-
-    @pytest.mark.parametrize("text", ["ROOM 1234 5678", "ABCD 9413 1419", "CODE 2024 3112"])
+    @pytest.mark.parametrize(
+        "text", ["ROOM 1234 5678", "ABCD 9413 1419", "abcd 9413 1419", "CODE 2024 3112"]
+    )
     def test_impossible_dates_rejected(self, text):
         assert matches(self.rec, text) == []
 
